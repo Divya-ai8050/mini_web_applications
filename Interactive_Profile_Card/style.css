@@ -1,0 +1,312 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at 30% 20%, #1b2b4a, #0b111e);
+            padding: 1.5rem;
+        }
+
+        .profile-card {
+            max-width: 390px;
+            width: 100%;
+            background: rgba(20, 30, 50, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 3.5rem 1.8rem 3.5rem 1.8rem;
+            padding: 2.5rem 2rem 2.2rem;
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.7),
+                0 0 0 1px rgba(255, 255, 255, 0.05),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+            transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1), 
+                        box-shadow 0.4s ease,
+                        backdrop-filter 0.3s ease;
+            text-align: center;
+            color: #eaf0fa;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(80, 160, 255, 0.06), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .profile-card:hover::before {
+            opacity: 1;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.2rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3a7bd5, #2b5fa8);
+            padding: 4px;
+            box-shadow: 0 12px 30px rgba(0, 30, 80, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .avatar:hover {
+            transform: scale(1.04) rotate(2deg);
+            box-shadow: 0 18px 40px rgba(40, 120, 255, 0.4);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            background: #1a2638;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .name {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #f0f7ff, #b8d0f0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.25rem;
+            text-shadow: 0 0 20px rgba(60, 140, 255, 0.15);
+            cursor: pointer;
+        }
+
+        .title {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #9bb3dd;
+            letter-spacing: 0.06em;
+            margin-bottom: 1.4rem;
+            background: rgba(255, 255, 255, 0.02);
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .bio {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #c6d8f5;
+            margin-bottom: 1.8rem;
+            padding: 0 0.5rem;
+            opacity: 0.9;
+            font-weight: 300;
+            letter-spacing: 0.01em;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.6rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            border-radius: 30% 10% 30% 10%;
+            background: rgba(30, 50, 80, 0.4);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            color: #b8cef0;
+            font-size: 1.7rem;
+            transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+            text-decoration: none;
+            position: relative;
+        }
+
+        .social-link:hover {
+            transform: translateY(-8px) scale(1.08);
+            background: rgba(60, 130, 220, 0.4);
+            border-color: rgba(100, 180, 255, 0.2);
+            box-shadow: 0 14px 30px rgba(30, 100, 255, 0.25);
+            color: white;
+        }
+
+        .social-link i {
+            transition: transform 0.2s ease;
+        }
+
+        .social-link:hover i {
+            transform: scale(1.1) rotate(-4deg);
+        }
+
+        /* LeetCode SVG icon styling */
+        .leetcode-icon {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .leetcode-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            gap: 0.6rem;
+            margin-top: 0.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding-top: 1.6rem;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            transition: all 0.2s ease;
+            background: transparent;
+            border: none;
+            color: #c0d4f0;
+            font-family: inherit;
+            min-width: 60px;
+        }
+
+        .stat-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+            transform: scale(1.03);
+        }
+
+        .stat-item:active {
+            transform: scale(0.94);
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #d6e5ff, #8cb0e0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            transition: all 0.15s;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #8aa2c9;
+            margin-top: 0.1rem;
+            font-weight: 400;
+            -webkit-text-fill-color: #8aa2c9;
+        }
+
+        .toast-message {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: rgba(10, 20, 40, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: #d0e2ff;
+            font-size: 0.95rem;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+            pointer-events: none;
+            z-index: 999;
+            white-space: nowrap;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        .toast-message.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0px);
+        }
+
+        @media (max-width: 480px) {
+            .profile-card {
+                padding: 2rem 1.5rem 1.8rem;
+                border-radius: 2.8rem 1.2rem 2.8rem 1.2rem;
+            }
+            .avatar {
+                width: 100px;
+                height: 100px;
+            }
+            .name {
+                font-size: 1.7rem;
+            }
+            .social-link {
+                width: 46px;
+                height: 46px;
+                font-size: 1.4rem;
+            }
+            .leetcode-icon {
+                width: 24px;
+                height: 24px;
+            }
+            .stat-number {
+                font-size: 1.5rem;
+            }
+            .bio {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .profile-card {
+                padding: 1.5rem 1rem 1.5rem;
+            }
+            .stats {
+                flex-wrap: wrap;
+                gap: 0.3rem;
+            }
+            .stat-item {
+                min-width: 50px;
+            }
+        }

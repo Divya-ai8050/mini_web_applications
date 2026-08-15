@@ -1,0 +1,66 @@
+text to speech
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content=""width=device-width, initial-scale="1.0">
+    <title>Text-to-Speech Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>🔊 Text-to-Speech</h1>
+        <p class="subtitle">Convert any text to natural-sounding speech</p>
+
+        <!-- Text Input -->
+        <div class="input-group">
+            <label for="textInput">📝 Enter your text</label>
+            <textarea
+            id="textInput"
+            placeholder="Type or paste your text here to convert it to speech..."
+            maxlength="5000"
+        >Hello! Welcome to the Text-to-Speech Converter. Type anything and I'll read it out loud for you.</textarea>
+        <div class="char-count">
+            <span id="charCount">0</span> / 5000 characters
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <div class="control-group">
+            <label for="voiceSelect">🎤 Voice</label>
+            <select id="voiceSelect">
+                <option value="">Loading voices...</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label for="rateControl">⚡ Speed</label>
+            <input type="range" id="rateControl" min="0.5" max="2" step="0.1" value="1" />
+            <div class="value-display" id="rateValue">1.0x</div>
+        </div>
+
+        <div class="control-group">
+            <label for="pitchControl">🎵 Pitch</label>
+            <input type="range" id="pitchControl" min="0.5" max="2" step="0.1" value="1" />
+            <div class="value-display" id="pitchValue">1.0x</div>
+        </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="btn-group">
+        <button class="btn btn-speak" id="speakBtn">▶ Speak</button>
+        <button class="btn btn-stop" id="stopBtn" disabled>⏹ Stop</button>
+        <button class="btn btn-clear" id="clearBtn">✕ Clear</button>
+    </div>
+
+    <!-- Status -->
+    <div class="status" id="status">
+        <span class="dot"></span>
+        <span id="statusText">Ready to speak</span>
+    </div>
+</div>
+<script src="script.js"></script>
+
+</body>
+</html>
